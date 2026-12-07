@@ -1,0 +1,18 @@
+/* Node Client palette. Every hex literal in the project lives in this file.
+   Values were sampled from the supplied artwork; nothing was picked by eye.
+     --color-blue   brand/LOGO NODECLIENT PNG.png          dominant field, 91.26% of pixels
+     --color-white  brand/LOGO NODECLIENT JPG.jpg.jpeg     the mark itself, 8.46% of pixels
+     --color-shade  reference/NODECLIENT 1-6.jpg.jpeg      second blue cluster, about 0.9%
+     --color-deep   reference/NODECLIENT 3-6.jpg.jpeg      darkest blue cluster, about 0.1%
+     --color-lilac  reference/NODECLIENT 1,4,6.jpg.jpeg    edge tint of white type on blue
+     --color-mist   reference/NODECLIENT 1-6.jpg.jpeg      near-white cluster, about 0.25%
+   Anything softer is a color-mix() of these six. */
+:root {
+  --color-blue: #0102fc;
+  --color-white: #fdfdfd;
+  --color-shade: #0000ef;
+  --color-deep: #0000bd;
+  --color-lilac: #a5a3ff;
+  --color-mist: #edefff;
+  --color-accent: var(--color-blue);
+}

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node Client · inspectable Solana tooling</title>
+<meta name="description" content="Node Client, an early Solana project: five planned tools plus live boosted-token prices and chain readings.">
+<meta property="og:title" content="Node Client · inspectable Solana tooling">
+<meta property="og:description" content="Five planned tools, one live board, and plain labels on what exists.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:site_name" content="Node Client">
+<meta property="og:image" content="{{SITE_URL}}/assets/og.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="{{THEME_COLOR}}">
+<link rel="canonical" href="{{SITE_URL}}/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{FONTS_URL}}">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  try { if ((new URLSearchParams(location.search).get('theme') || localStorage.getItem('nc-theme')) === 'night') document.documentElement.dataset.theme = 'night'; } catch (e) {}
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#top">Jump past the header</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap navrow">
+    <a class="brand" href="#top" aria-label="Node Client, back to top"><img src="assets/logo-mark.png" width="39" height="24" alt="Node Client logo"><span class="word">Node Client</span></a>
+    <nav class="links" aria-label="Sections">
+      <a class="link" href="#parts">Parts</a>
+      <a class="link" href="#board">Board</a>
+      <a class="link wide" href="#proof">Proof</a>
+      <a class="link wide" href="#start">Begin</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Toggle night colours">
+      <svg viewBox="0 0 7 7" aria-hidden="true"><path fill="currentColor" d="M2 0h3v1H2zM1 1h1v1H1zM0 2h1v3H0zM1 5h1v1H1zM2 6h3v1H2zM5 5h1v1H5zM6 4h1v1H6zM3 1h1v1H3zM2 2h1v3H2zM3 5h2v1H3z"/></svg>
+      <span id="theme-name">Night</span>
+    </button>
+    <div class="socials">
+      {{SOCIAL_X}}
+      {{SOCIAL_GITHUB}}
+    </div>
+  </div>
+  <div class="wrap cabar">
+    {{CA_TOP}}
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero-bg" id="hero-bg" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <i class="gridlines" data-depth="8"></i>
+  </div>
+
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="reveal-group">
+        <span class="pill tag" id="pill" role="status" aria-live="polite" data-state="wait"><i></i><span id="pill-text">feed warming up</span></span>
+        <h1>Tooling that brings receipts.</h1>
+        <p class="lede"><b>Node Client</b>, a young Solana project, aims at five connected tools written so that claims
+          can be examined rather than taken on faith. Zero have shipped. Working today, right here:
+          live prices plus chain readings fetched by your browser.</p>
+        <div class="cta">
+          <a class="btn solid" href="#board">Open the board
+            <svg class="down" viewBox="0 0 7 7" aria-hidden="true"><path fill="currentColor" d="M0 3h5v1H0zM3 1h1v1H3zM4 2h1v1H4zM4 4h1v1H4zM3 5h1v1H3zM5 3h1v1H5z"/></svg></a>
+          <a class="btn ghost" href="#parts">Meet the toolset</a>
+          <a class="more" href="#proof">skip ahead: how we label things</a>
+        </div>
+      </div>
+      <div class="mark-big" id="mark-big" data-depth="22" aria-hidden="true">
+        {{MARK_SVG}}
+      </div>
+    </div>
+
+    <div class="strip px reveal" role="group" aria-label="Live chain readings">
+      <div class="who"><b>Chain vitals, fetched live</b>
+        <span class="state tag" id="rpc-state" role="status" data-state="wait"><i></i><span id="rpc-text">dialling</span></span></div>
+      <div><span class="lab">current epoch</span><span class="val" id="r-epoch">—</span></div>
+      <div><span class="lab">newest slot</span><span class="val" id="r-slot">—</span></div>
+      <div><span class="lab">height in blocks</span><span class="val" id="r-height">—</span></div>
+      <div><span class="lab">transfers each second</span><span class="val"><span id="r-tps">—</span><small>one-minute average</small></span></div>
+      <div><span class="lab">epoch progress</span><span class="val" id="r-pct">—</span></div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-label="Boosted token ticker">
+    <div class="ticker-track" id="ticker"><span class="tick skel-text">gathering prices</span></div>
+  </div>
+
+  <section id="parts" aria-labelledby="parts-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="tag">01 / toolset</span><h2 id="parts-h">A quintet, still at sketch stage.</h2></div>
+        <p class="intro">A pair would keep blocks flowing. A trio would serve people who write and trade programs.
+          Treat every card as intent unless it carries a source link.</p>
+      </div>
+
+      <p class="rowlab tag">infrastructure side</p>
+      <div class="grid g2 reveal-group">
+        <article class="card px lift part spot reveal">
+          <span class="tag">validator</span>
+          <h3>Node Validator</h3>
+          <p>A client meant to replay blocks independently, compare outcomes against cluster consensus, and halt
+            loudly whenever those diverge.</p>
+          {{STATUS:part-validator}}
+        </article>
+        <article class="card px lift part spot reveal">
+          <span class="tag">compiler</span>
+          <h3>Node Compiler</h3>
+          <p>A translator from checked source to native binaries, kept small enough that one person could read it
+            end to end.</p>
+          {{STATUS:part-compiler}}
+        </article>
+      </div>
+
+      <p class="rowlab tag">application side</p>
+      <div class="grid g3 reveal-group">
+        <article class="card px lift part spot reveal">
+          <span class="tag">toolkit</span>
+          <h3>Node Kit</h3>
+          <p>Scaffolding, reusable pieces, plus one command line for drafting, testing and shipping programs.</p>
+          {{STATUS:part-kit}}
+        </article>
+        <article class="card px lift part spot reveal">
+          <span class="tag">swaps</span>
+          <h3>Node AMM</h3>
+          <p>Pooled swapping where your wallet approves each move; its pricing curve stays public.</p>
+          {{STATUS:part-exchange}}
+        </article>
+        <article class="card px lift part spot reveal">
+          <span class="tag">rebuilds</span>
+          <h3>Node Verify</h3>
+          <p>Rebuild deployed bytes from published code and see whether they line up. Matching shows origin, never
+            safety.</p>
+          {{STATUS:part-verify}}
+        </article>
+      </div>
+
+      <p class="aside">Product names are working titles and may change before any release.</p>
+      <p class="aside"><b>Planned</b> means described, not delivered. <b>Released</b> will appear only beside a working
+        link.</p>
+    </div>
+  </section>
+
+  <div class="slab-gap"></div>
+  <section class="paper" id="board" aria-labelledby="board-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="tag">02 / market board</span><h2 id="board-h">Boosted tokens, moving live.</h2></div>
+        <p class="intro">Ranked by DexScreener boost totals, Solana only, refreshed every minute while you keep this tab
+          in view. Paid boosts signal promotion, not quality.</p>
+      </div>
+
+      <div class="grid g2 reveal-group">
+        <div class="card px spot reveal">
+          <span class="tag">sharpest riser</span>
+          <div class="big"><span id="top-sym">—</span><small id="top-sub">waiting on prices</small></div>
+          <dl class="kv"><dt>price</dt><dd id="top-price">—</dd><dt>volume</dt><dd id="top-vol">—</dd><dt>liquidity</dt><dd id="top-liq">—</dd></dl>
+        </div>
+        <div class="card px spot reveal">
+          <span class="tag">thickest pool</span>
+          <div class="big"><span id="deep-sym">—</span><small id="deep-sub">waiting on liquidity</small></div>
+          <dl class="kv"><dt>price</dt><dd id="deep-price">—</dd><dt>move</dt><dd id="deep-move">—</dd><dt>volume</dt><dd id="deep-vol">—</dd></dl>
+        </div>
+      </div>
+      <p class="under">Both cards summarise whatever sits in these rows. <a href="#proof">How we label claims <span aria-hidden="true">→</span></a></p>
+
+      <p class="feed-error" id="feed-error" role="alert" hidden></p>
+
+      <div class="board px">
+        <div class="brow bhead" aria-hidden="true">
+          <span>#</span><span>token</span><span class="r">price</span><span class="r">24h move</span><span class="r">24h volume</span><span class="r">liquidity</span>
+        </div>
+        <div id="rows" aria-live="off">
+          {{OWN_ROW}}
+        </div>
+      </div>
+
+      <details class="all">
+        <summary>How rows get built</summary>
+        <div class="val">
+          <div class="card px wide"><span class="tag">method</span><p>Everything below is computed by your browser, reusing whatever responses fill those rows.</p></div>
+          <div class="card px"><h3>Selection</h3><p>The boost list is narrowed down, keeping Solana entries, sorted by total boost amount and cut to ten.</p></div>
+          <div class="card px"><h3>Pricing</h3><p>Each address is looked up separately; its busiest trading pair supplies the figures.</p></div>
+          <div class="card px"><h3>Failure</h3><p>A broken source shows dashes plus a warning. Earlier good figures stay put while retries back off.</p></div>
+          <div class="card px"><h3>Turnover</h3><p class="cap">Each token's slice of day volume.</p><div class="bars" id="bars-vol">—</div></div>
+          <div class="card px span2"><h3>Depth</h3><p class="cap">Dollar liquidity held per busiest pair.</p><div class="bars" id="bars-liq">—</div></div>
+          <div class="card px wide"><h3>Boost totals</h3><p class="cap">Units bought, per DexScreener.</p><div class="chips" id="chips-boost">—</div></div>
+        </div>
+      </details>
+      <p class="fund-note">Figures come from third parties and carry no endorsement. Nothing here is financial advice.</p>
+    </div>
+  </section>
+
+  <section id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="tag">03 / evidence</span><h2 id="proof-h">Promises left. Receipts right.</h2></div>
+        <p class="intro">Intentions are cheap, so they sit in their own column. The evidence column stays blank until a
+          reader can reproduce something.</p>
+      </div>
+      <div class="rows reveal-group">
+        <div class="claim cols" aria-hidden="true"><span></span><span class="tag">design goal</span><span class="tag">evidence today</span></div>
+        <div class="claim reveal"><h3>Validator</h3>
+          <div><span class="tag lab">design goal</span><p>Replayed results keep matching cluster consensus.</p></div>
+          <div><span class="tag lab">evidence today</span><p>Nothing published.</p></div></div>
+        <div class="claim reveal"><h3>Compiler</h3>
+          <div><span class="tag lab">design goal</span><p>Output behaves exactly as written.</p></div>
+          <div><span class="tag lab">evidence today</span><p>Nothing published.</p></div></div>
+        <div class="claim reveal"><h3>Kit</h3>
+          <div><span class="tag lab">design goal</span><p>Starter pieces ship alongside machine-checked guarantees.</p></div>
+          <div><span class="tag lab">evidence today</span><p>Nothing published.</p></div></div>
+        <div class="claim reveal"><h3>AMM</h3>
+          <div><span class="tag lab">design goal</span><p>Pool arithmetic can never drain value through rounding.</p></div>
+          <div><span class="tag lab">evidence today</span><p>Nothing published.</p></div></div>
+        <div class="claim reveal"><h3>Verify</h3>
+          <div><span class="tag lab">design goal</span><p>Anyone reproduces a deployed binary using only published code.</p></div>
+          <div><span class="tag lab">evidence today</span><p>Nothing published.</p></div></div>
+      </div>
+
+      <p class="sublab tag">open gaps</p>
+      <div class="limits reveal-group">
+        <div class="reveal"><h3>Zero releases</h3><p>You cannot download, install, or execute any Node Client software at present.</p></div>
+        <div class="reveal"><h3>Unreviewed</h3><p>Outside security reviewers have examined nothing, because there is nothing to examine.</p></div>
+        <div class="reveal"><h3>Anonymous roster</h3><p>Team members have not been introduced publicly.</p></div>
+        <div class="reveal"><h3>Borrowed data</h3><p>Prices and chain readings rely on outside services that can lag or fail.</p></div>
+      </div>
+      <p class="onward"><a href="#start">What you are able to do now <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <div class="slab-gap"></div>
+  <section class="paper" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="tag">04 / begin</span><h2 id="start-h">Pick a door.</h2></div>
+        <p class="intro">Watch, inspect, compare or wait.</p>
+      </div>
+      <div class="grid g2 reveal-group">
+        <div class="card px start spot reveal"><span class="tag">watch</span><h3>Follow prices</h3>
+          <p>The board updates itself. Leave it open and rows flash as numbers shift.</p>
+          <p class="go"><a class="btn solid" href="#board">Jump to prices</a></p></div>
+        <div class="card px start spot reveal"><span class="tag">inspect</span><h3>Study each label</h3>
+          <p>Every tool wears one. Check those labels before believing anything you hear elsewhere.</p>
+          <p class="go"><a class="btn solid" href="#parts">Review statuses</a></p></div>
+        <div class="card px start spot reveal"><span class="tag">compare</span><h3>Goals against proof</h3>
+          <p>Two columns, side by side; gaps listed underneath.</p>
+          <p class="go"><a class="btn solid" href="#proof">Open both columns</a></p></div>
+        <div class="card px start spot reveal"><span class="tag">query</span><h3>Query Solana yourself</h3>
+          <p>Official X and GitHub accounts do not exist yet, so ignore lookalikes. Meanwhile, the epoch is one request away.</p>
+          {{RPC_CMD}}</div>
+      </div>
+      <div class="card px support reveal" id="token">
+        <div><span class="tag">token</span><h3>Contract address</h3>
+          <p>Only the address printed here counts. While the slot reads unannounced, no Node Client token is official.</p></div>
+        {{CA_BOTTOM}}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="lc"><img src="assets/logo-mark.png" width="112" height="69" alt=""></div>
+    <p><b>Node Client</b>Early-stage Solana tooling that labels intent and evidence separately.</p>
+    <nav aria-label="Page">
+      <span class="tag">Page</span>
+      <a href="#top">Top</a>
+      <a href="#parts">Toolset</a>
+      <a href="#board">Prices</a>
+    </nav>
+    <nav aria-label="Reading">
+      <span class="tag">Reading</span>
+      <a href="#proof">Evidence</a>
+      <a href="#start">Doors</a>
+      <a href="#token">Token slot</a>
+    </nav>
+    <nav aria-label="Network">
+      <span class="tag">Network</span>
+      <span>{{CHAIN}}</span>
+      <span>nodeclient.xyz</span>
+    </nav>
+    <p class="fine">Code under MIT. Crypto assets are volatile; every cent you put in could vanish.</p>
+  </div>
+</footer>
+</body>
+</html>

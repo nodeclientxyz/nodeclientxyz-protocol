@@ -1,0 +1,21 @@
+{
+  "ca": { "state": "absent", "value": null },
+  "x": { "state": "absent", "url": null },
+  "github": { "state": "absent", "url": null },
+  "site": { "state": "stated", "url": "https://nodeclient.xyz" },
+  "chain": { "state": "stated", "value": "Solana mainnet-beta" },
+  "rpc": { "state": "stated", "url": "https://solana-rpc.publicnode.com" },
+  "market-source": {
+    "state": "stated",
+    "boostsUrl": "https://api.dexscreener.com/token-boosts/top/v1",
+    "tokenUrl": "https://api.dexscreener.com/tokens/v1/solana/",
+    "pairUrl": "https://api.dexscreener.com/latest/dex/tokens/",
+    "pumpUrl": "https://frontend-api.pump.fun/coins/"
+  },
+  "fonts": { "state": "stated", "url": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:wght@400..600&family=Silkscreen&family=Geist+Mono:wght@400;500&display=swap" },
+  "part-validator": { "state": "unconfirmed", "url": null },
+  "part-compiler": { "state": "unconfirmed", "url": null },
+  "part-kit": { "state": "unconfirmed", "url": null },
+  "part-exchange": { "state": "unconfirmed", "url": null },
+  "part-verify": { "state": "unconfirmed", "url": null }
+}
